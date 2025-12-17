@@ -29,18 +29,8 @@ const SmartCropScreenshotOutputSchema = z.object({
 export type SmartCropScreenshotOutput = z.infer<typeof SmartCropScreenshotOutputSchema>;
 
 export async function smartCropScreenshot(input: SmartCropScreenshotInput): Promise<SmartCropScreenshotOutput> {
-  return smartCropScreenshotFlow(input);
-}
-
-const smartCropScreenshotFlow = ai.defineFlow(
-  {
-    name: 'smartCropScreenshotFlow',
-    inputSchema: SmartCropScreenshotInputSchema,
-    outputSchema: SmartCropScreenshotOutputSchema,
-  },
-  async input => {
-    const {output} = await ai.generate({
-      prompt: `You are an AI image processing expert. Your task is to analyze an image and determine if it is a screenshot. If it is a screenshot, identify the main image within the screenshot and crop the image to only include the main image content, removing any UI elements, borders, or text overlays.
+  const {output} = await ai.generate({
+    prompt: `You are an AI image processing expert. Your task is to analyze an image and determine if it is a screenshot. If it is a screenshot, identify the main image within the screenshot and crop the image to only include the main image content, removing any UI elements, borders, or text overlays.
 
 Analyze the following image:
 {{media url="${input.photoDataUri}"}}
@@ -51,11 +41,10 @@ If the image is not a screenshot, return the original image as the cropped image
 
 Important: if the image is already cropped, set isScreenshot to false.
 `,
-      model: 'googleai/gemini-pro-vision',
-      output: {
-        schema: SmartCropScreenshotOutputSchema,
-      },
-    });
-    return output!;
-  }
-);
+    model: 'googleai/gemini-pro-vision',
+    output: {
+      schema: SmartCropScreenshotOutputSchema,
+    },
+  });
+  return output!;
+}

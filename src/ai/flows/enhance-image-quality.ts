@@ -28,25 +28,14 @@ const EnhanceImageQualityOutputSchema = z.object({
 export type EnhanceImageQualityOutput = z.infer<typeof EnhanceImageQualityOutputSchema>;
 
 export async function enhanceImageQuality(input: EnhanceImageQualityInput): Promise<EnhanceImageQualityOutput> {
-  return enhanceImageQualityFlow(input);
-}
-
-const enhanceImageQualityFlow = ai.defineFlow(
-  {
-    name: 'enhanceImageQualityFlow',
-    inputSchema: EnhanceImageQualityInputSchema,
-    outputSchema: EnhanceImageQualityOutputSchema,
-  },
-  async input => {
-    const {output} = await ai.generate({
-      prompt: `Enhance the quality of the following image by upscaling, denoising, and sharpening it. Return the enhanced image as a data URI.
+  const {output} = await ai.generate({
+    prompt: `Enhance the quality of the following image by upscaling, denoising, and sharpening it. Return the enhanced image as a data URI.
 
 Image: {{media url="${input.photoDataUri}"}}`,
-      model: 'googleai/gemini-pro-vision',
-      output: {
-        schema: EnhanceImageQualityOutputSchema,
-      },
-    });
-    return output!;
-  }
-);
+    model: 'googleai/gemini-pro-vision',
+    output: {
+      schema: EnhanceImageQualityOutputSchema,
+    },
+  });
+  return output!;
+}
