@@ -32,7 +32,7 @@ export async function enhanceImageQuality(input: EnhanceImageQualityInput): Prom
     prompt: `Enhance the quality of the following image by upscaling, denoising, and sharpening it. Return the enhanced image as a data URI.
 
 Image: {{media url="${input.photoDataUri}"}}`,
-    model: 'googleai/gemini-pro-vision',
+    model: 'googleai/gemini-1.5-flash-latest',
     output: {
       schema: EnhanceImageQualityOutputSchema,
     },

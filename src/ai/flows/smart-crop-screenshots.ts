@@ -15,7 +15,7 @@ const SmartCropScreenshotInputSchema = z.object({
   photoDataUri: z
     .string()
     .describe(
-      'A photo, as a data URI that must include a MIME type and use Base64 encoding. Expected format: \'data:<mimetype>;base64,<encoded_data>\'.' 
+      'A photo, as a data URI that must include a MIME type and use Base64 encoding. Expected format: \'data:<mimetype>;base64,<encoded_data>\'.'
     ),
 });
 export type SmartCropScreenshotInput = z.infer<typeof SmartCropScreenshotInputSchema>;
@@ -41,7 +41,7 @@ If the image is not a screenshot, return the original image as the cropped image
 
 Important: if the image is already cropped, set isScreenshot to false.
 `,
-    model: 'googleai/gemini-pro-vision',
+    model: 'googleai/gemini-1.5-flash-latest',
     output: {
       schema: SmartCropScreenshotOutputSchema,
     },
