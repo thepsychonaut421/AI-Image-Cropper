@@ -29,16 +29,22 @@ export type EnhanceImageQualityOutput = z.infer<typeof EnhanceImageQualityOutput
 
 export async function enhanceImageQuality(input: EnhanceImageQualityInput): Promise<EnhanceImageQualityOutput> {
   const {output} = await ai.generate({
-    prompt: `You are an expert image processor. Analyze the provided image and determine the optimal enhancement plan. The image is low-resolution, pixelated, or noisy. Your goal is to suggest parameters to improve its quality.
+    prompt: `You are an expert image processor. Analyze the provided image and determine the optimal enhancement plan. The image may be low-resolution, pixelated, or noisy. Your goal is to suggest parameters to improve its quality.
 
 Provide an upscale factor, a sharpen strength, and a denoise strength.
 - upscaleFactor should be between 1 (no change) and 4.
 - sharpenStrength should be between 0 (no change) and 10.
 - denoiseStrength should be between 0 (no change) and 10.
 
+<<<<<<< HEAD
 Image: {{media url="${input.photoDataUri}"}}`,
     // Use the latest stable Gemini Flash model to avoid deprecated API versions.
     model: 'googleai/gemini-1.5-flash-latest',
+=======
+Analyze the following image:
+{{media url="${input.photoDataUri}"}}`,
+    model: 'googleai/gemini-1.5-flash',
+>>>>>>> d346dc6 (Try fixing this error: `Console Error: Failed to process image. Details:)
     output: {
       schema: EnhanceImageQualityOutputSchema,
     },
