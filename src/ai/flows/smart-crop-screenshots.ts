@@ -46,7 +46,8 @@ If the image is NOT a screenshot or is already well-cropped, do not crop it.
 Analyze the following image:
 {{media url="${input.photoDataUri}"}}
 `,
-    model: 'googleai/gemini-1.5-flash',
+    // Use the latest stable Gemini Flash model to avoid deprecated API versions.
+    model: 'googleai/gemini-1.5-flash-latest',
     output: {
       schema: SmartCropScreenshotOutputSchema,
     },

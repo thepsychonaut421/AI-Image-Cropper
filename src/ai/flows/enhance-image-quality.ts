@@ -37,7 +37,8 @@ Provide an upscale factor, a sharpen strength, and a denoise strength.
 - denoiseStrength should be between 0 (no change) and 10.
 
 Image: {{media url="${input.photoDataUri}"}}`,
-    model: 'googleai/gemini-1.5-flash',
+    // Use the latest stable Gemini Flash model to avoid deprecated API versions.
+    model: 'googleai/gemini-1.5-flash-latest',
     output: {
       schema: EnhanceImageQualityOutputSchema,
     },
