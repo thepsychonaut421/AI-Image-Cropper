@@ -30,9 +30,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Adding a comment to force a config reload.
   serverActions: {
-    bodySizeLimit: '50mb', // Increased limit
-    timeout: 120, // Increased timeout to 2 minutes
+    bodySizeLimit: '50mb',
+    timeout: 120,
   },
 };
 
