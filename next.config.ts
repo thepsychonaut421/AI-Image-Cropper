@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
   },
   serverActions: {
     bodySizeLimit: '10mb',
+    timeout: 120,
   },
 };
 
