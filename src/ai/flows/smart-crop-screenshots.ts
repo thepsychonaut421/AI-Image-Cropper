@@ -10,7 +10,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import {googleAI} from '@genkit-ai/google-genai';
 
 const SmartCropScreenshotInputSchema = z.object({
   photoDataUri: z
@@ -40,8 +39,6 @@ const smartCropScreenshotFlow = ai.defineFlow(
     outputSchema: SmartCropScreenshotOutputSchema,
   },
   async input => {
-    const llm = googleAI.model('gemini-pro-vision');
-
     const {output} = await ai.generate({
       prompt: `You are an AI image processing expert. Your task is to analyze an image and determine if it is a screenshot. If it is a screenshot, identify the main image within the screenshot and crop the image to only include the main image content, removing any UI elements, borders, or text overlays.
 
@@ -54,7 +51,7 @@ If the image is not a screenshot, return the original image as the cropped image
 
 Important: if the image is already cropped, set isScreenshot to false.
 `,
-      model: llm,
+      model: 'gemini-pro-vision',
       output: {
         schema: SmartCropScreenshotOutputSchema,
       },
