@@ -51,7 +51,7 @@ If the image is not a screenshot, return the original image as the cropped image
 
 Important: if the image is already cropped, set isScreenshot to false.
 `,
-      model: 'gemini-pro-vision',
+      model: 'googleai/gemini-pro-vision',
       output: {
         schema: SmartCropScreenshotOutputSchema,
       },

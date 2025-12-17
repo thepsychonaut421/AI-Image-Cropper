@@ -42,7 +42,7 @@ const enhanceImageQualityFlow = ai.defineFlow(
       prompt: `Enhance the quality of the following image by upscaling, denoising, and sharpening it. Return the enhanced image as a data URI.
 
 Image: {{media url="${input.photoDataUri}"}}`,
-      model: 'gemini-pro-vision',
+      model: 'googleai/gemini-pro-vision',
       output: {
         schema: EnhanceImageQualityOutputSchema,
       },
