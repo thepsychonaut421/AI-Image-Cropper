@@ -1,7 +1,6 @@
 import type {NextConfig} from 'next';
 
-const nextConfig: NextConfig = {
-  /* config options here */
+const config: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -30,11 +29,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Adding a comment to force a config reload.
   serverActions: {
     bodySizeLimit: '50mb',
     timeout: 120,
   },
 };
 
-export default nextConfig;
+export default config;
