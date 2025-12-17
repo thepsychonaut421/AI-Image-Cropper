@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {googleAI} from '@genkit-ai/google-genai';
 
 const EnhanceImageQualityInputSchema = z.object({
   photoDataUri: z
@@ -47,7 +48,16 @@ const enhanceImageQualityFlow = ai.defineFlow(
     outputSchema: EnhanceImageQualityOutputSchema,
   },
   async input => {
-    const {output} = await enhanceImageQualityPrompt(input);
+    const llm = googleAI.model('gemini-pro-vision');
+    const {output} = await ai.generate({
+      prompt: `Enhance the quality of the following image by upscaling, denoising, and sharpening it. Return the enhanced image as a data URI.
+
+Image: {{media url="${input.photoDataUri}"}}`,
+      model: llm,
+      output: {
+        schema: EnhanceImageQualityOutputSchema,
+      },
+    });
     return output!;
   }
 );
