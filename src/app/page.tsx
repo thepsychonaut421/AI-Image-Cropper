@@ -9,6 +9,14 @@ import ImageUploader from '@/components/image-uploader';
 import ImageCard from '@/components/image-card';
 import { useToast } from '@/hooks/use-toast';
 
+export const config = {
+  api: {
+    bodyParser: {
+      sizeLimit: '50mb',
+    },
+  },
+};
+
 export default function Home() {
   const [images, setImages] = useState<ProcessedImage[]>([]);
   const [enhanceQuality, setEnhanceQuality] = useState(true);
