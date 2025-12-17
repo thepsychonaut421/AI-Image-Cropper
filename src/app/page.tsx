@@ -2,12 +2,32 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import type { ProcessedImage } from '@/lib/types';
-import { processImageAction } from '@/lib/actions';
 
 import Header from '@/components/header';
 import ImageUploader from '@/components/image-uploader';
 import ImageCard from '@/components/image-card';
 import { useToast } from '@/hooks/use-toast';
+
+async function processImage(originalDataUri: string, enhance: boolean): Promise<{ finalDataUri: string }> {
+  const response = await fetch('/api/process-image', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      photoDataUri: originalDataUri,
+      enhance,
+    }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({ message: 'An unknown error occurred.' }));
+    throw new Error(errorData.message || 'Failed to process image.');
+  }
+
+  return response.json();
+}
+
 
 export default function Home() {
   const [images, setImages] = useState<ProcessedImage[]>([]);
@@ -61,7 +81,7 @@ export default function Home() {
       if (image.status === 'pending' && image.originalDataUri) {
         updateImageState(image.id, { status: 'processing' });
         
-        processImageAction(image.originalDataUri, enhanceQuality)
+        processImage(image.originalDataUri, enhanceQuality)
           .then(result => {
             updateImageState(image.id, {
               status: 'completed',
